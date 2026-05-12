@@ -1,117 +1,120 @@
-# 🧩 Maze Solver — Algorithms Final Project
+# Maze Solver — Algorithms Final Project
 
-> A C++ implementation of classic graph traversal algorithms applied to maze solving, featuring an interactive web frontend and a colour-coded console application.
-
----
-
-## 🚀 Overview
-
-This project solves mazes using three fundamental graph traversal algorithms implemented from scratch in C++. The maze is modeled as a 2D graph where each passable cell is a node and each connection between adjacent cells is an edge — enabling direct application of classical Computer Science algorithms.
-
-The project includes two frontends:
-- **Console App** — colour-coded terminal output with animated path tracing
-- **Web App** — interactive browser-based visualizer with real-time animation
+> **C++ Console Application**  
+> Graph Traversal with **DFS** (Recursive & Iterative) and **BFS**
 
 ---
 
-## ⚙️ Algorithms Implemented
+## Team Members
 
-| Algorithm | Strategy | Data Structure | Shortest Path? | Time | Space |
-|-----------|----------|----------------|:--------------:|------|-------|
-| DFS — Recursive | Explore deep, backtrack on dead ends | Call Stack | ✗ | O(V+E) | O(V) |
-| DFS — Iterative | Same as recursive, avoids stack overflow | `std::stack` | ✗ | O(V+E) | O(V) |
-| BFS | Explore level by level | `std::queue` | ✅ Yes | O(V+E) | O(V) |
+| Student ID | Name                  | Group |
+|------------|-----------------------|-------|
+| 2401507    | Jana Ahmed Elzamzamy  | B1    |
+| 2401532    | Esraa Mohsen Omar     | B1    |
+| 2401422    | Zahraa Reda Mohamed   | B1    |
+| 2401569    | Alaa Ali Mohamed      | B1    |
 
-> **V** = total cells · **E** = passable connections (≤ 4V)
-
----
-
-## 🗺️ Maze Format
-
-Mazes are represented as 2D character grids:
-
-```
-#######
-S     #
-#### ##
-#      
-## ### 
-#    E#
-#######
-```
-
-| Character | Meaning |
-|-----------|---------|
-| `#` | Wall |
-| ` ` | Passable cell |
-| `S` | Start |
-| `E` | Exit |
-| `*` | Solution path |
+**Submitted to:** Eng. Katreen Essam  
+**Course:** Algorithms — Faculty of Computers and Artificial Intelligence
 
 ---
 
-## 🖥️ How to Run (C++ Console)
+## Project Description
 
-**Requirements:** C++17 · g++ compiler
+This project implements a maze solver using three graph traversal algorithms in C++:
 
+- **DFS – Recursive**: Uses the call stack; backtracks on dead ends.
+- **DFS – Iterative**: Same strategy but with an explicit `std::stack`.
+- **BFS**: Uses `std::queue`; **guarantees the shortest path**.
+
+The maze is stored as a 2D grid of characters:
+
+| Character | Meaning        |
+|-----------|----------------|
+| `#`       | Wall           |
+| ` `       | Passable cell  |
+| `S`       | Start          |
+| `E`       | Exit           |
+| `*`       | Solution path  |
+
+---
+
+## How to Compile & Run
+
+### Requirements
+- C++17 or later (`g++ -std=c++17`)
+- Linux / macOS / Windows (ANSI colours work on modern terminals)
+
+### Compile
 ```bash
-# Compile
 g++ -std=c++17 -O2 -o maze_solver maze_solver.cpp
-
-# Run
-./maze_solver          # Linux / macOS
-maze_solver.exe        # Windows
 ```
 
-**Menu options:**
-1. Select a predefined maze
-2. Enter a custom maze
-3. Show complexity analysis table
-0. Exit
+### Run
+```bash
+./maze_solver
+```
 
 ---
 
-## 🌐 How to Run (Web Frontend)
+## Features
 
-No installation needed — just open `index.html` in any browser:
-
-```
-Double-click index.html → opens in Chrome / Firefox / Edge
-```
-
-**Features:**
-- 🎨 Neon-themed animated maze grid
-- ▶️ Watch the algorithm explore cell by cell in real time
-- ⚡ Adjustable animation speed
-- 📊 Live stats — visited cells, path length, elapsed time
-- 🔄 Switch between DFS and BFS instantly
-- 5 built-in mazes including a no-solution case
+- **Coloured console output** — walls, start, exit, and solution path are colour-coded.
+- **Four predefined mazes** — small, medium, no-solution, and open-grid.
+- **Custom maze builder** — enter your own maze row by row.
+- **Step-by-step direction log** — e.g. `Right → Down → Down → Right`.
+- **Elapsed time** measurement per algorithm.
+- **Complexity analysis** table built into the menu.
 
 ---
 
-## 📁 Project Structure
+## Complexity Summary
+
+| Algorithm       | Time    | Space      | Shortest Path? |
+|-----------------|---------|------------|----------------|
+| DFS (Recursive) | O(V+E)  | O(V) stack | No             |
+| DFS (Iterative) | O(V+E)  | O(V) stack | No             |
+| BFS             | O(V+E)  | O(V) queue | **Yes ✓**      |
+
+> V = total cells in grid, E = passable connections (≤ 4V)
+
+---
+
+## Project Structure
 
 ```
 maze_solver/
-├── maze_solver.cpp       ← C++ source (all 3 algorithms + console UI)
-├── index.html            ← Web frontend (no dependencies)
+├── maze_solver.cpp   ← Main source file (all algorithms + UI)
 └── README.md
 ```
 
 ---
 
-## 📚 Key Concepts
+## Sample Output
 
-- **Graph Modeling** — Representing a 2D grid as an adjacency graph
-- **Backtracking** — DFS path reconstruction via call stack unwinding
-- **BFS Optimality** — Why BFS always finds the shortest path in unweighted graphs
-- **Complexity Analysis** — Time and space bounds for each algorithm
+```
+============================================================
+           MAZE SOLVER — Algorithms Project
+        DFS (Recursive & Iterative)  |  BFS
+              C++ Console Frontend
+============================================================
 
----
+  MAIN MENU
+  1) Select a predefined maze
+  2) Enter a custom maze
+  3) Show Complexity Analysis
+  0) Exit
 
-## 🔮 Future Work
+  [BFS] Solution Path:
+  ##############
+   S  *  *  *  ##
+  ######  *  *  ##
+  ##      *  *  ##
+  ##      *  *  E##
+  ##############
 
-- A\* search algorithm with heuristic cost function
-- Weighted mazes with Dijkstra's algorithm
-- Random maze generation (Recursive Backtracking / Prim's)
-- SFML graphical desktop interface
+  ✓ Path found!
+  Path length   : 9 cells
+  Elapsed time  : 0.0061 ms
+  Steps         : Right → Right → Right → Down → Down → Down → Right → Right
+```
