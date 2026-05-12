@@ -5,19 +5,6 @@
 
 ---
 
-## Team Members
-
-| Student ID | Name                  | Group |
-|------------|-----------------------|-------|
-| 2401507    | Jana Ahmed Elzamzamy  | B1    |
-| 2401532    | Esraa Mohsen Omar     | B1    |
-| 2401422    | Zahraa Reda Mohamed   | B1    |
-| 2401569    | Alaa Ali Mohamed      | B1    |
-
-**Submitted to:** Eng. Katreen Essam  
-**Course:** Algorithms — Faculty of Computers and Artificial Intelligence
-
----
 
 ## Project Description
 
